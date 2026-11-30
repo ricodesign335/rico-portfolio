@@ -1,0 +1,6 @@
+{
+  "name": "Rico Mustamin — Editable Portfolio Studio",
+  "description": "Interactive Swiss-style graphic design portfolio editor with inline editing, project manager, theme customization, and standalone HTML export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

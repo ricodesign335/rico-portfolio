@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-condensed: "Barlow Condensed", sans-serif;
+  --font-sans: "DM Sans", "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+.font-condensed {
+  font-family: var(--font-condensed);
+}
+
+:root {
+  --swiss-bg: #F8F8F8;
+  --swiss-ink: #111111;
+  --swiss-accent: #0047FF;
+  --swiss-border: #E2E2E2;
+  --swiss-muted: #555555;
+}
+
+body {
+  background-color: var(--swiss-bg);
+  color: var(--swiss-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.swiss-grid-bg {
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(17, 17, 17, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 17, 0.03) 1px, transparent 1px);
+}
+
+.hero-glow-portrait {
+  filter: drop-shadow(0 0 28px rgba(0, 71, 255, 0.55)) drop-shadow(0 12px 32px rgba(0, 34, 153, 0.45));
+  transition: filter 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-glow-portrait:hover {
+  filter: drop-shadow(0 0 38px rgba(0, 102, 255, 0.72)) drop-shadow(0 16px 38px rgba(0, 34, 153, 0.55));
+}
+
+.editorial-portrait {
+  filter: grayscale(100%) contrast(110%);
+  transition: filter 0.35s cubic-bezier(0.16, 1, 0.3, 1), transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-portrait-wrap:hover .editorial-portrait {
+  filter: grayscale(15%) contrast(104%);
+  transform: scale(1.02);
+}
+
+.project-card img {
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-card:hover img {
+  transform: scale(1.04);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes swiss-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-swiss-marquee {
+  display: flex;
+  width: max-content;
+  animation: swiss-marquee 32s linear infinite;
+}
+
+.animate-swiss-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

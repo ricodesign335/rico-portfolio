@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rico Mustamin — Graphic Designer & Art Director</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'swiss-bg': '#F8F8F8',
+                        'swiss-ink': '#111111',
+                        'swiss-blue': '#0047FF',
+                        'swiss-border': '#E2E2E2',
+                        'swiss-muted': '#555555',
+                    },
+                    fontFamily: {
+                        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'editorial': '1.5rem',
+                        'card': '1.25rem',
+                    },
+                    boxShadow: {
+                        'editorial': '0 20px 40px -15px rgba(17, 17, 17, 0.06)',
+                        'card-hover': '0 24px 48px -12px rgba(0, 71, 255, 0.12)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles for Swiss Grid Details & Smooth Micro-interactions -->
+    <style>
+        body {
+            background-color: #F8F8F8;
+            color: #111111;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Subtle Swiss architectural grid lines background */
+        .swiss-grid-bg {
+            background-size: 64px 64px;
+            background-image: 
+                linear-gradient(to right, rgba(17, 17, 17, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(17, 17, 17, 0.03) 1px, transparent 1px);
+        }
+
+        /* Scroll Reveal Animation States */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stagger delays */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        /* Portfolio Card Hover Image Zoom & Overlay */
+        .project-card img {
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .project-card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Editorial Monochrome Portrait Treatment */
+        .editorial-portrait {
+            filter: grayscale(100%) contrast(112%);
+            transition: filter 0.5s ease, transform 0.5s ease;
+        }
+        .editorial-portrait-wrap:hover .editorial-portrait {
+            filter: grayscale(20%) contrast(105%);
+            transform: scale(1.02);
+        }
+
+        /* Accordion smooth transition */
+        .accordion-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .accordion-item.open .accordion-content {
+            grid-template-rows: 1fr;
+        }
+        .accordion-inner {
+            overflow: hidden;
+        }
+        .accordion-item.open .accordion-arrow {
+            transform: rotate(90deg);
+            background-color: #0047FF;
+            color: #FFFFFF;
+            border-color: #0047FF;
+        }
+
+        /* Modal backdrop & entry animation */
+        #caseStudyModal {
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        #caseStudyModal.hidden-modal {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        #caseStudyModal.visible-modal {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+        #modalPanel {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        #caseStudyModal.hidden-modal #modalPanel {
+            transform: translateY(24px) scale(0.98);
+        }
+        #caseStudyModal.visible-modal #modalPanel {
+            transform: translateY(0) scale(1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F8F8F8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CCCCCC;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0047FF;
+        }
+    </style>
+</head>
+<body class="selection:bg-swiss-blue selection:text-white">
+
+    <!-- =========================================================
+         1. MINIMALIST SWISS NAVBAR
+    ========================================================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-swiss-bg/85 backdrop-blur-md border-b border-swiss-border/70">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
+            <!-- Left: Brand Text Logo with Electric Blue Accent Dot -->
+            <a href="#" class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-swiss-ink flex items-center gap-0.5 group">
+                <span>RICO MUSTAMIN</span>
+                <span class="text-swiss-blue inline-block transition-transform duration-300 group-hover:scale-150">.</span>
+            </a>
+
+            <!-- Center/Right: Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-9 text-sm font-medium text-swiss-muted">
+                <a href="#work" class="hover:text-swiss-ink transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-swiss-blue hover:after:w-full after:transition-all">Work</a>
+                <a href="#about" class="hover:text-swiss-ink transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-swiss-blue hover:after:w-full after:transition-all">About</a>
+                <a href="#services" class="hover:text-swiss-ink transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-swiss-blue hover:after:w-full after:transition-all">Services</a>
+                <a href="#contact" class="hover:text-swiss-ink transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-swiss-blue hover:after:w-full after:transition-all">Contact</a>
+            </nav>
+
+            <!-- Right: Pill CTA Button & Mobile Menu Toggle -->
+            <div class="flex items-center gap-3">
+                <a href="#contact" class="hidden sm:inline-flex items-center gap-2.5 bg-swiss-blue hover:bg-swiss-ink text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-all duration-300 shadow-sm hover:shadow-md group">
+                    <span>Let's Talk</span>
+                    <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5">
+                        <svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7l7 7-7 7"/>
+                        </svg>
+                    </span>
+                </a>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl border border-swiss-border bg-white text-swiss-ink hover:border-swiss-blue transition-colors">
+                    <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h10"/>
+                    </svg>
+                    <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobileDrawer" class="md:hidden hidden bg-white border-b border-swiss-border px-6 pt-4 pb-8 shadow-xl">
+            <nav class="flex flex-col space-y-4 font-display font-bold text-xl text-swiss-ink">
+                <a href="#work" class="mobile-link py-2 border-b border-swiss-border/60 flex justify-between items-center hover:text-swiss-blue">
+                    <span>Work</span>
+                    <span class="text-xs font-sans font-normal text-swiss-muted">01</span>
+                </a>
+                <a href="#about" class="mobile-link py-2 border-b border-swiss-border/60 flex justify-between items-center hover:text-swiss-blue">
+                    <span>About</span>
+                    <span class="text-xs font-sans font-normal text-swiss-muted">02</span>
+                </a>
+                <a href="#services" class="mobile-link py-2 border-b border-swiss-border/60 flex justify-between items-center hover:text-swiss-blue">
+                    <span>Services</span>
+                    <span class="text-xs font-sans font-normal text-swiss-muted">03</span>
+                </a>
+                <a href="#contact" class="mobile-link py-2 flex justify-between items-center hover:text-swiss-blue">
+                    <span>Contact</span>
+                    <span class="text-xs font-sans font-normal text-swiss-muted">04</span>
+                </a>
+            </nav>
+            <div class="mt-6">
+                <a href="#contact" class="mobile-link w-full inline-flex items-center justify-center gap-2 bg-swiss-blue text-white font-semibold py-3.5 rounded-full">
+                    <span>Let's Talk</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-20">
+        <!-- =========================================================
+             2. HERO SECTION (SWISS EDITORIAL + STRUCTURED CARD)
+        ========================================================== -->
+        <section class="relative swiss-grid-bg pt-8 pb-12 sm:pt-12 sm:pb-16">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+                <!-- Framed High-Contrast Hero Container inspired by reference structure -->
+                <div class="bg-white border border-swiss-border rounded-editorial p-7 sm:p-12 lg:p-16 shadow-editorial relative overflow-hidden">
+                    <!-- Decorative Swiss Editorial Index Tag -->
+                    <div class="flex flex-wrap items-center justify-between gap-4 pb-8 mb-8 border-b border-swiss-border">
+                        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-swiss-bg border border-swiss-border">
+                            <span class="w-2 h-2 rounded-full bg-swiss-blue animate-pulse"></span>
+                            <span class="text-xs font-semibold tracking-wide uppercase text-swiss-ink">Available for Freelance & Studio Collaborations</span>
+                        </div>
+                        <div class="text-xs font-mono uppercase tracking-widest text-swiss-muted hidden sm:block">
+                            JAKARTA / REMOTE — PORTFOLIO EDITION '26
+                        </div>
+                    </div>
+
+                    <!-- Main Editorial Display Headline -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
+                        <div class="lg:col-span-9">
+                            <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-[4.6rem] leading-[1.03] tracking-[-0.035em] text-swiss-ink">
+                                Crafting Visual Identities That <span class="text-swiss-blue">Speak Louder.</span>
+                            </h1>
+                        </div>
+                        <div class="lg:col-span-3 lg:text-right hidden lg:block">
+                            <div class="inline-block text-left border-l-2 border-swiss-blue pl-4">
+                                <p class="text-xs uppercase tracking-widest text-swiss-muted font-semibold">Discipline</p>
+                                <p class="text-sm font-semibold text-swiss-ink mt-1">Swiss Grid Systems & Brand Architecture</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sub-text & Primary Pill CTA Row -->
+                    <div class="mt-8 sm:mt-12 pt-8 border-t border-swiss-border flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <p class="text-base sm:text-lg text-swiss-muted max-w-2xl leading-relaxed">
+                            Halo, saya <strong class="text-swiss-ink font-semibold">Rico Mustamin</strong> — Graphic Designer & Art Director yang berfokus pada <span class="text-swiss-ink font-medium">Brand Identity, Packaging Design, Editorial Layout,</span> dan <span class="text-swiss-ink font-medium">Art Direction</span> berbasis presisi tipografi dan narasi visual yang ikonik.
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-4 shrink-0">
+                            <a href="#work" class="inline-flex items-center gap-3 bg-swiss-ink hover:bg-swiss-blue text-white font-semibold text-sm sm:text-base px-6 py-3.5 rounded-full transition-all duration-300 shadow-sm hover:shadow-lg group">
+                                <span>View Selected Works</span>
+                                <span class="w-7 h-7 rounded-full bg-white text-swiss-ink flex items-center justify-center transition-transform duration-300 group-hover:rotate-45">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/>
+                                    </svg>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Horizontal Client & Collaborator Logo Bar (Inspired by Reference Layout) -->
+                <div class="mt-8 bg-white border border-swiss-border rounded-2xl px-6 py-5 sm:px-10">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                        <span class="text-[11px] font-bold uppercase tracking-[0.16em] text-swiss-muted shrink-0">
+                            Selected Collaborations
+                        </span>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 items-center w-full lg:max-w-4xl">
+                            <!-- Client 1 -->
+                            <div class="flex items-center gap-2 text-swiss-ink/75 hover:text-swiss-blue transition-colors font-display font-bold text-sm tracking-tight">
+                                <svg class="w-4 h-4 text-swiss-blue shrink-0" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="8"/></svg>
+                                <span>Kopi Tuku</span>
+                            </div>
+                            <!-- Client 2 -->
+                            <div class="flex items-center gap-2 text-swiss-ink/75 hover:text-swiss-blue transition-colors font-display font-bold text-sm tracking-tight">
+                                <svg class="w-4 h-4 text-swiss-blue shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>
+                                <span>Studio Lokal</span>
+                            </div>
+                            <!-- Client 3 -->
+                            <div class="flex items-center gap-2 text-swiss-ink/75 hover:text-swiss-blue transition-colors font-display font-bold text-sm tracking-tight">
+                                <svg class="w-4 h-4 text-swiss-blue shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 19L12 5l8 14H4z"/></svg>
+                                <span>Monograph Press</span>
+                            </div>
+                            <!-- Client 4 -->
+                            <div class="flex items-center gap-2 text-swiss-ink/75 hover:text-swiss-blue transition-colors font-display font-bold text-sm tracking-tight">
+                                <svg class="w-4 h-4 text-swiss-blue shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M2 12h20"/></svg>
+                                <span>Kinetik Labs</span>
+                            </div>
+                            <!-- Client 5 -->
+                            <div class="flex items-center gap-2 text-swiss-ink/75 hover:text-swiss-blue transition-colors font-display font-bold text-sm tracking-tight">
+                                <svg class="w-4 h-4 text-swiss-blue shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+                                <span>Nusa Roastery</span>
+                            </div>
+                            <!-- Client 6 -->
+                            <div class="flex items-center gap-2 text-swiss-ink/75 hover:text-swiss-blue transition-colors font-display font-bold text-sm tracking-tight">
+                                <svg class="w-4 h-4 text-swiss-blue shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4z"/></svg>
+                                <span>Arka Arch</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             3. SELECTED WORKS (INTERACTIVE BENTO GRID + MODAL)
+        ========================================================== -->
+        <section id="work" class="py-16 sm:py-24 border-t border-swiss-border">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+                <!-- Section Header & Interactive Category Filter -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-[0.16em] text-swiss-blue block mb-3">01 / Selected Works</span>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-5xl tracking-tight text-swiss-ink">
+                            Curated Design <span class="text-swiss-blue">Archive.</span>
+                        </h2>
+                    </div>
+
+                    <!-- Filter Pills -->
+                    <div id="filterControls" class="inline-flex flex-wrap items-center gap-2 bg-white p-1.5 rounded-full border border-swiss-border shadow-sm">
+                        <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 bg-swiss-ink text-white">
+                            All <span class="opacity-70 ml-1 text-[11px]">06</span>
+                        </button>
+                        <button data-filter="Branding" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 text-swiss-muted hover:text-swiss-ink">
+                            Branding
+                        </button>
+                        <button data-filter="Illustration" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 text-swiss-muted hover:text-swiss-ink">
+                            Illustration
+                        </button>
+                        <button data-filter="Social Media" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 text-swiss-muted hover:text-swiss-ink">
+                            Social Media
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Asymmetric Editorial Bento Grid -->
+                <div id="portfolioGrid" class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8">
+                    <!-- Project cards are dynamically rendered & animated via JavaScript for clean state management -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             4. ABOUT, METRICS & EXPERIENCE (2-COLUMN EDITORIAL)
+        ========================================================== -->
+        <section id="about" class="py-16 sm:py-24 border-t border-swiss-border">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+                <!-- Framed Section Container inspired by reference metrics block -->
+                <div class="bg-white border border-swiss-border rounded-editorial p-7 sm:p-12 lg:p-16 shadow-editorial reveal">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+                        
+                        <!-- Left Column: Monochrome Editorial Portrait & Status Card -->
+                        <div class="lg:col-span-5">
+                            <div class="editorial-portrait-wrap relative rounded-card overflow-hidden border border-swiss-border bg-swiss-bg aspect-[4/5]">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=85" 
+                                    alt="Rico Mustamin — Graphic Designer Portrait" 
+                                    class="editorial-portrait w-full h-full object-cover"
+                                    onerror="this.src='https://placehold.co/800x1000/111111/F8F8F8?text=RICO+MUSTAMIN'"
+                                >
+                                <!-- Floating Swiss Editorial Tag -->
+                                <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md border border-swiss-border rounded-xl p-4 flex items-center justify-between">
+                                    <div>
+                                        <p class="font-display font-bold text-sm text-swiss-ink">Rico Mustamin</p>
+                                        <p class="text-xs text-swiss-muted">Principal Graphic Designer</p>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-md bg-swiss-blue text-white font-mono text-xs font-semibold">
+                                        EST. 2018
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Editorial Bio, Metric Cards, Clients & Tools -->
+                        <div class="lg:col-span-7 flex flex-col justify-between">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-[0.16em] text-swiss-blue block mb-3">02 / About & Philosophy</span>
+                                <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.12] tracking-tight text-swiss-ink">
+                                    Clarity Over Noise. Structure That Amplifies <span class="text-swiss-blue">Brand Meaning.</span>
+                                </h2>
+                                
+                                <p class="mt-6 text-base text-swiss-muted leading-relaxed">
+                                    Berangkat dari prinsip International Typographic Style (Swiss Design), saya percaya desain grafis terbaik lahir dari keseimbangan antara grid yang disiplin, hierarki tipografi yang tegas, dan keberanian visual. Selama lebih dari 8 tahun, saya membantu brand lokal maupun global membangun sistem identitas yang relevan, fungsional, dan tak lekang waktu.
+                                </p>
+                            </div>
+
+                            <!-- 3 Crisp Metric Cards (Inspired by Reference Stat Cards) -->
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-8">
+                                <div class="bg-swiss-bg border border-swiss-border rounded-2xl p-5 hover:border-swiss-blue transition-colors">
+                                    <p class="font-display font-extrabold text-3xl sm:text-4xl text-swiss-blue tracking-tight">8+</p>
+                                    <p class="text-xs font-semibold uppercase tracking-wider text-swiss-ink mt-2">Years Experience</p>
+                                    <p class="text-xs text-swiss-muted mt-0.5">Studio & Independent</p>
+                                </div>
+                                <div class="bg-swiss-bg border border-swiss-border rounded-2xl p-5 hover:border-swiss-blue transition-colors">
+                                    <p class="font-display font-extrabold text-3xl sm:text-4xl text-swiss-ink tracking-tight">65+</p>
+                                    <p class="text-xs font-semibold uppercase tracking-wider text-swiss-ink mt-2">Brand Identities</p>
+                                    <p class="text-xs text-swiss-muted mt-0.5">Delivered Worldwide</p>
+                                </div>
+                                <div class="bg-swiss-bg border border-swiss-border rounded-2xl p-5 hover:border-swiss-blue transition-colors">
+                                    <p class="font-display font-extrabold text-3xl sm:text-4xl text-swiss-ink tracking-tight">14</p>
+                                    <p class="text-xs font-semibold uppercase tracking-wider text-swiss-ink mt-2">Design Awards</p>
+                                    <p class="text-xs text-swiss-muted mt-0.5">& Editorial Features</p>
+                                </div>
+                            </div>
+
+                            <!-- Selected Clients List & Core Tools -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-6 border-t border-swiss-border">
+                                <!-- Selected Clients -->
+                                <div>
+                                    <h3 class="text-xs font-bold uppercase tracking-[0.14em] text-swiss-ink mb-3">Selected Clients</h3>
+                                    <ul class="space-y-2 text-sm text-swiss-muted">
+                                        <li class="flex items-center justify-between border-b border-swiss-border/60 pb-1.5">
+                                            <span class="font-medium text-swiss-ink">Kopi Tuku Indonesia</span>
+                                            <span class="text-xs font-mono">Packaging</span>
+                                        </li>
+                                        <li class="flex items-center justify-between border-b border-swiss-border/60 pb-1.5">
+                                            <span class="font-medium text-swiss-ink">Monograph Publishing</span>
+                                            <span class="text-xs font-mono">Editorial</span>
+                                        </li>
+                                        <li class="flex items-center justify-between border-b border-swiss-border/60 pb-1.5">
+                                            <span class="font-medium text-swiss-ink">Kinetik Digital Labs</span>
+                                            <span class="text-xs font-mono">Rebranding</span>
+                                        </li>
+                                        <li class="flex items-center justify-between pb-1">
+                                            <span class="font-medium text-swiss-ink">Arka Architecture</span>
+                                            <span class="text-xs font-mono">Art Direction</span>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <!-- Design Tools & Stack -->
+                                <div>
+                                    <h3 class="text-xs font-bold uppercase tracking-[0.14em] text-swiss-ink mb-3">Design Stack & Tools</h3>
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="px-3.5 py-2 rounded-xl bg-swiss-bg border border-swiss-border text-xs font-semibold text-swiss-ink hover:border-swiss-blue hover:text-swiss-blue transition-colors cursor-default">
+                                            Adobe Illustrator
+                                        </span>
+                                        <span class="px-3.5 py-2 rounded-xl bg-swiss-bg border border-swiss-border text-xs font-semibold text-swiss-ink hover:border-swiss-blue hover:text-swiss-blue transition-colors cursor-default">
+                                            Adobe Photoshop
+                                        </span>
+                                        <span class="px-3.5 py-2 rounded-xl bg-swiss-bg border border-swiss-border text-xs font-semibold text-swiss-ink hover:border-swiss-blue hover:text-swiss-blue transition-colors cursor-default">
+                                            Figma
+                                        </span>
+                                        <span class="px-3.5 py-2 rounded-xl bg-swiss-bg border border-swiss-border text-xs font-semibold text-swiss-ink hover:border-swiss-blue hover:text-swiss-blue transition-colors cursor-default">
+                                            After Effects
+                                        </span>
+                                        <span class="px-3.5 py-2 rounded-xl bg-swiss-bg border border-swiss-border text-xs font-semibold text-swiss-ink hover:border-swiss-blue hover:text-swiss-blue transition-colors cursor-default">
+                                            Adobe InDesign
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             5. SERVICES (2-COLUMN INTERACTIVE ACCORDION CARDS)
+        ========================================================== -->
+        <section id="services" class="py-16 sm:py-24 border-t border-swiss-border">
+            <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+                    
+                    <!-- Left Column: Sticky Heading & Collaboration CTA (Inspired by Reference Layout) -->
+                    <div class="lg:col-span-5 lg:sticky lg:top-28 reveal">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-swiss-blue/10 text-swiss-blue text-xs font-bold uppercase tracking-wider mb-4">
+                            03 / Capabilities
+                        </span>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-5xl leading-[1.08] tracking-tight text-swiss-ink">
+                            Design Disciplines & <span class="text-swiss-blue">Services.</span>
+                        </h2>
+                        <p class="mt-5 text-base text-swiss-muted leading-relaxed">
+                            Pendekatan terstruktur dari riset strategi hingga eksekusi visual lintas medium cetak maupun digital. Klik setiap layanan untuk melihat detail deliverable.
+                        </p>
+                        <div class="mt-8">
+                            <a href="#contact" class="inline-flex items-center gap-3 bg-swiss-blue hover:bg-swiss-ink text-white font-semibold text-sm px-6 py-3.5 rounded-full transition-all duration-300 shadow-sm group">
+                                <span>Discuss a Project</span>
+                                <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5">
+                                    <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-7-7l7 7-7 7"/>
+                                    </svg>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Interactive Service Cards / Accordion -->
+                    <div class="lg:col-span-7 space-y-4 reveal delay-100" id="servicesAccordion">
+                        
+                        <!-- Service 1 (Open by default) -->
+                        <div class="accordion-item open bg-white border border-swiss-border rounded-card p-6 sm:p-7 transition-all duration-300 hover:border-swiss-blue/60 shadow-sm cursor-pointer">
+                            <div class="flex items-center justify-between gap-4">
+                                <div class="flex items-center gap-4 sm:gap-5">
+                                    <div class="w-12 h-12 rounded-2xl bg-swiss-blue/10 text-swiss-blue flex items-center justify-center shrink-0">
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10 4l3-3m0 0l3-3m-3 3l-3-3m3 3l3 3"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-display font-bold text-lg sm:text-xl text-swiss-ink">Brand Identity & Strategy</h3>
+                                        <p class="text-sm text-swiss-muted mt-0.5">Membangun fondasi identitas visual yang distingtif dan konsisten.</p>
+                                    </div>
+                                </div>
+                                <span class="accordion-arrow w-9 h-9 rounded-full border border-swiss-border flex items-center justify-center text-swiss-ink transition-all duration-300 shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                                    </svg>
+                                </span>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-inner">
+                                    <div class="pt-5 mt-5 border-t border-swiss-border text-sm text-swiss-muted space-y-3">
+                                        <p>Perancangan sistem identitas komprehensif mulai dari arsitektur logo, pemilihan tipografi editorial, sistem warna, hingga panduan penggunaan merek (Brand Guidelines).</p>
+                                        <div class="flex flex-wrap gap-2 pt-1">
+                                            <span class="text-xs font-medium px-3 py-1 rounded-full bg-swiss-bg text-swiss-ink border border-swiss-border">Logo System</span>
+                                            <span class="text-xs font-medium px-3 py-1 rounded-full bg-swiss-bg text-swiss-ink border border-swiss-border">Visual Identity</span>
+                                            <span class="text-xs font-medium px-3 py-1 rounded-full bg-swiss-bg text-swiss-ink border border-swiss-border">Brand Book</span>
+                                            <span class="text-xs font-medium px-3 py-1 rounded-full bg-swiss-bg text-swiss-ink border border-swiss-border">Rebranding</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Service 2 -->
+                        <div class="accordion-item bg-white border border-swiss-border rounded-card p-6 sm:p-7 transition-all duration-300 hover:border-swiss-blue/60 shadow-sm cursor-pointer">
+                            <div class="flex items-center justify-between gap-4">
+                                <div class="flex items-center gap-4 sm:gap-5">
+                                    <div class="w-12 h-12 rounded-2xl bg-swiss-blue/10 text-swiss-blue flex items-center justify-center shrink-0">
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-display font-bold text-lg sm:text-xl text-swiss-ink">Packaging & Print Editorial</h3>
+                                        <p class="text-sm text-swiss-muted mt-0.5">Desain kemasan taktil, buku seni, majalah, dan katalog pameran.</p>
+                                    </div>
+                                </div>
+                                <span class="accordion-arrow w-9 h-9 rounded-full border border-swiss-border flex items-center justify-center text-swiss-ink transition-all duration-300 shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                                    </svg>
+                                </span>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-inner">
+                                    <div class="pt-5 mt-5 border-t border-swiss-border text-sm text-swiss-muted space-y-3">
+                                        <p>Eksplorasi struktur kemasan, pemilihan material kertas, teknik cetak khusus (emboss, foil, spot UV), serta tata letak publikasi editorial dengan grid presisi tinggi.</p>
+                                        <div class="flex flex-wrap gap-2 pt-1">
+                                            <span class="text-xs font-medium px-3 py-1 rounded-full bg-swiss-bg text-swiss-ink border border-swiss-border">Retail Packaging</span>
+                                            <span class="text-xs font-medium px-3 py-1 rounded-full bg-swiss-bg text-swiss-ink border border-swiss-border">Editorial Layout</span>
+                                            <span class="text-xs font-medium px-3 py-1 rounded-full bg-swiss-bg text-swiss-ink border border-swiss-border">Print Production</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Service 3 -->
+                        <div class="accordion-item bg-white border border-swiss-border rounded-card p-6 sm:p-7 transition-all duration-300 hover:border-swiss-blue/60 shadow-sm cursor-pointer">
+                            <div class="flex items-center justify-between gap-4">
+                                <div class="flex items-center gap-4 sm:gap-5">
+                                    <div class="w-12 h-12 rounded-2xl bg-swiss-blue/10 text-swiss-blue flex items-center justify-center shrink-0">
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-display font-bold text-lg sm:text-xl text-swiss-ink">Art Direction & Visual Campaign</h3>
+                                        <p class="text-sm text-swiss-muted mt-0.5">Pengarahan artistik untuk peluncuran produk dan kampanye merek.</p>
+                                    </div>
+                                </div>
+                                <span class="accordion-arrow w-9 h-9 rounded-full border border-swiss-border flex items-center justify-center text-swiss-ink transition-all duration-300 shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                                    </svg>
+                                </span>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-inner">
+                                    <div class="pt-5 mt-5 border-t border-swiss-border text-sm text-swiss-muted space-y-3">
+                                        <p>Konsep visual menyeluruh mulai dari moodboard fotografi, set styling, ilustrasi kustom, hingga key visual untuk kampanye omnichannel.</p>
+                                        <div class="flex flex-wrap gap-2 pt-1">
+                                            <span class="text-xs font-medium px-3 py-1 rounded-full bg-swiss-bg text-swiss-ink border border-swiss-border">Campaign Key Visual</span>
+                                            <span class="text-xs font-medium px-3 py-1 rounded-full bg-swiss-bg text-swiss-ink border border-swiss-border">Photo Direction</span>
+                                            <span class="text-xs font-medium px-3 py-1 rounded-full bg-swiss-bg text-swiss-ink border border-swiss-border">Custom Illustration</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Service 4 -->
+                        <div class="accordion-item bg-white border border-swiss-border rounded-card p-6 sm:p-7 transition-all duration-300 hover:border-swiss-blue/60 shadow-sm cursor-pointer">
+                            <div class="flex items-center justify-between gap-4">
+                                <div class="flex items-center gap-4 sm:gap-5">
+                                    <div class="w-12 h-12 rounded-2xl bg-swiss-blue/10 text-swiss-blue flex items-center justify-center shrink-0">
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-display font-bold text-lg sm:text-xl text-swiss-ink">Social Media & Motion System</h3>
+                                        <p class="text-sm text-swiss-muted mt-0.5">Sistem template modular dan aset gerak kinetik untuk platform digital.</p>
+                                    </div>
+                                </div>
+                                <span class="accordion-arrow w-9 h-9 rounded-full border border-swiss-border flex items-center justify-center text-swiss-ink transition-all duration-300 shrink-0">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                                    </svg>
+                                </span>
+                            </div>
+                            <div class="accordion-content">
+                                <div class="accordion-inner">
+                                    <div class="pt-5 mt-5 border-t border-swiss-border text-sm text-swiss-muted space-y-3">
+                                        <p>Sistem desain modular berbasis Figma dan animasi tipografi ringan di After Effects agar tim konten brand dapat bergerak cepat tanpa kehilangan kualitas estetika.</p>
+                                        <div class="flex flex-wrap gap-2 pt-1">
+                                            <span class="text-xs font-medium px-3 py-1 rounded-full bg-swiss-bg text-swiss-ink border border-swiss-border">Modular Templates</span>
+                                            <span class="text-xs font-medium px-3 py-1 rounded-full bg-swiss-bg text-swiss-ink border border-swiss-border">Kinetic Typography</span>
+                                            <span class="text-xs font-medium px-3 py-1 rounded-full bg-swiss-bg text-swiss-ink border border-swiss-border">Digital Toolkit</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             6. CONTACT & FOOTER (HIGH-CONTRAST DARK #111111 + #0047FF)
+        ========================================================== -->
+        <footer id="contact" class="pt-8 pb-12 px-4 sm:px-8 lg:px-12">
+            <div class="max-w-7xl mx-auto bg-swiss-ink text-white rounded-editorial p-8 sm:p-14 lg:p-20 relative overflow-hidden">
+                <!-- Subtle Electric Blue Ambient Glow -->
+                <div class="absolute -top-32 -right-32 w-96 h-96 bg-swiss-blue/25 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10">
+                    <div class="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-white/15">
+                        <span class="text-xs font-bold uppercase tracking-[0.18em] text-swiss-blue">04 / Initiate Collaboration</span>
+                        <span class="text-xs font-mono text-white/60">RESPONSE TIME: &lt; 24 HOURS</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end my-12 sm:my-16">
+                        <div class="lg:col-span-8">
+                            <h2 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl leading-[1.06] tracking-tight">
+                                Have a project in mind? Let's build something <span class="text-swiss-blue">iconic.</span>
+                            </h2>
+                            <p class="mt-5 text-base sm:text-lg text-white/70 max-w-xl">
+                                Terbuka untuk proyek Brand Identity, Packaging, Art Direction, maupun kolaborasi kreatif jangka panjang. Salin email di bawah untuk memulai diskusi.
+                            </p>
+                        </div>
+
+                        <!-- Interactive One-Click Copy-to-Clipboard Email Box -->
+                        <div class="lg:col-span-4">
+                            <div class="bg-white/5 border border-white/15 rounded-2xl p-5 backdrop-blur-sm">
+                                <p class="text-xs uppercase tracking-widest text-white/50 font-semibold mb-2">Direct Electronic Mail</p>
+                                <div class="flex items-center justify-between gap-3">
+                                    <span id="emailText" class="font-display font-bold text-base sm:text-lg text-white truncate select-all">
+                                        ricodesign98@gmail.com
+                                    </span>
+                                    <button 
+                                        id="copyEmailBtn" 
+                                        type="button"
+                                        class="shrink-0 inline-flex items-center gap-2 bg-swiss-blue hover:bg-white hover:text-swiss-ink text-white text-xs font-bold px-4 py-2.5 rounded-full transition-all duration-300 cursor-pointer"
+                                    >
+                                        <svg id="copyIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                            <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+                                        </svg>
+                                        <span id="copyBtnLabel">Copy</span>
+                                    </button>
+                                </div>
+                                <!-- Toast Feedback Badge -->
+                                <div id="copyToast" class="mt-3 hidden items-center gap-2 text-xs font-semibold text-emerald-400">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Copied to clipboard! Siap ditempel di email Anda.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Footer Links & Copyright -->
+                    <div class="pt-8 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+                        <div class="flex items-center gap-2">
+                            <span class="font-display font-extrabold text-lg tracking-tight">RICO MUSTAMIN<span class="text-swiss-blue">.</span></span>
+                            <span class="text-xs text-white/45 ml-2">© 2026 All Rights Reserved.</span>
+                        </div>
+
+                        <!-- Social Links -->
+                        <div class="flex flex-wrap items-center gap-3">
+                            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 hover:border-swiss-blue hover:bg-swiss-blue text-xs font-semibold transition-all duration-300">
+                                <span>Instagram</span>
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+                            </a>
+                            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 hover:border-swiss-blue hover:bg-swiss-blue text-xs font-semibold transition-all duration-300">
+                                <span>LinkedIn</span>
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+                            </a>
+                            <a href="https://behance.net" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 hover:border-swiss-blue hover:bg-swiss-blue text-xs font-semibold transition-all duration-300">
+                                <span>Behance</span>
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- =========================================================
+         CASE STUDY POP-UP MODAL (INTERACTIVE DETAIL VIEW)
+    ========================================================== -->
+    <div id="caseStudyModal" class="hidden-modal fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-swiss-ink/75 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div id="modalPanel" class="bg-white border border-swiss-border rounded-editorial max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative my-auto">
+            
+            <!-- Sticky Top Bar inside Modal -->
+            <div class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-swiss-border px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <span id="modalCategoryBadge" class="px-3 py-1 rounded-full bg-swiss-blue text-white text-xs font-bold uppercase tracking-wider">Branding</span>
+                    <span id="modalYearBadge" class="text-xs font-mono text-swiss-muted">2025</span>
+                </div>
+                <button id="closeModalBtn" aria-label="Close Case Study" class="w-9 h-9 rounded-full border border-swiss-border hover:bg-swiss-ink hover:text-white flex items-center justify-center transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Body Content -->
+            <div class="p-6 sm:p-10">
+                <h3 id="modalTitle" class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-swiss-ink">
+                    Project Title
+                </h3>
+                <p id="modalSubtitle" class="text-sm sm:text-base text-swiss-muted mt-2">
+                    Brief editorial summary of the design case study.
+                </p>
+
+                <!-- Hero Case Study Image -->
+                <div class="mt-6 rounded-2xl overflow-hidden border border-swiss-border bg-swiss-bg aspect-[16/9]">
+                    <img id="modalMainImg" src="" alt="Case Study Preview" class="w-full h-full object-cover">
+                </div>
+
+                <!-- Project Metadata Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 my-8 p-5 rounded-2xl bg-swiss-bg border border-swiss-border">
+                    <div>
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-swiss-muted">Client</p>
+                        <p id="modalClient" class="text-sm font-semibold text-swiss-ink mt-1">Client Name</p>
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-swiss-muted">Year</p>
+                        <p id="modalYear" class="text-sm font-semibold text-swiss-ink mt-1">2025</p>
+                    </div>
+                    <div class="col-span-2 sm:col-span-1">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-swiss-muted">Role & Scope</p>
+                        <p id="modalRole" class="text-sm font-semibold text-swiss-ink mt-1">Art Direction, Identity</p>
+                    </div>
+                </div>
+
+                <!-- The Challenge & The Solution 2-Column -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="font-display font-bold text-base text-swiss-ink flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-swiss-ink"></span>
+                            <span>The Challenge</span>
+                        </h4>
+                        <p id="modalChallenge" class="mt-3 text-sm text-swiss-muted leading-relaxed">
+                            Challenge description.
+                        </p>
+                    </div>
+                    <div>
+                        <h4 class="font-display font-bold text-base text-swiss-blue flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-swiss-blue"></span>
+                            <span>The Solution</span>
+                        </h4>
+                        <p id="modalSolution" class="mt-3 text-sm text-swiss-muted leading-relaxed">
+                            Solution description.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Secondary Visual Preview -->
+                <div class="mt-8">
+                    <p class="text-xs font-bold uppercase tracking-wider text-swiss-muted mb-3">Visual Application & System Detail</p>
+                    <div class="rounded-2xl overflow-hidden border border-swiss-border bg-swiss-bg aspect-[21/9]">
+                        <img id="modalSecondaryImg" src="" alt="Visual System Detail" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT: DATA, FILTERING, MODAL, ACCORDION, COPY & SCROLL
+    ========================================================== -->
+    <script>
+        /**
+         * 1. Curated Portfolio Projects Data
+         * Includes Bento Grid column spans for asymmetric editorial layout
+         */
+        const projectsData = [
+            {
+                id: 'nusa-roastery',
+                title: 'Nusa Specialty Roastery',
+                subtitle: 'Sistem identitas visual & kemasan kopi single-origin berbasis tipografi Swiss.',
+                category: 'Branding',
+                year: '2026',
+                client: 'Nusa Coffee Roasters',
+                role: 'Lead Brand Designer & Packaging',
+                spanClass: 'md:col-span-7',
+                aspectClass: 'aspect-[16/11]',
+                image: 'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=1200&q=85',
+                secondaryImage: 'https://images.unsplash.com/photo-1634942537034-2531766767d1?auto=format&fit=crop&w=1200&q=85',
+                challenge: 'Nusa Roastery membutuhkan sistem kemasan yang mampu membedakan 12 profil biji kopi Nusantara secara jelas di rak ritel tanpa mengorbankan estetika minimalis.',
+                solution: 'Menerapkan sistem grid modular Swiss dengan kode warna spesifik untuk tiap ketinggian tanam serta tipografi sans-serif kontras tinggi yang memudahkan pembacaan catatan rasa.'
+            },
+            {
+                id: 'monograph-issue-09',
+                title: 'Monograph Architecture Vol. 09',
+                subtitle: 'Art direction & tata letak buku pameran arsitektur tropis kontemporer.',
+                category: 'Branding',
+                year: '2025',
+                client: 'Monograph Press Jakarta',
+                role: 'Editorial Designer & Art Director',
+                spanClass: 'md:col-span-5',
+                aspectClass: 'aspect-[4/4]',
+                image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1000&q=85',
+                secondaryImage: 'https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=1200&q=85',
+                challenge: 'Menyatukan ratusan foto arsitektur berskala besar, denah teknis, dan esai kuratorial ke dalam 240 halaman buku cetak yang terasa lega namun tetap padat informasi.',
+                solution: 'Menggunakan sistem 12-kolom asimetris dengan margin lebar dan kertas uncoated bertekstur untuk menghadirkan pengalaman baca taktil yang tenang.'
+            },
+            {
+                id: 'kinetic-bloom-series',
+                title: 'Kinetic Botanicals Exhibition',
+                subtitle: 'Seri ilustrasi geometris & poster cetak risograph untuk festival seni.',
+                category: 'Illustration',
+                year: '2025',
+                client: 'Jakarta Design Week',
+                role: 'Illustrator & Printmaker',
+                spanClass: 'md:col-span-5',
+                aspectClass: 'aspect-[4/4]',
+                image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1000&q=85',
+                secondaryImage: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=1200&q=85',
+                challenge: 'Menerjemahkan tema "Urban Ecology" menjadi rangkaian poster pameran yang mencolok dari jarak jauh sekaligus kaya detail saat diamati dari dekat.',
+                solution: 'Memadukan bentuk flora abstrak berbasis kurva vektor presisi dengan palet terbatas hitam pekat dan biru elektrik.'
+            },
+            {
+                id: 'kinetik-labs-social',
+                title: 'Kinetik Labs Digital Launch',
+                subtitle: 'Sistem desain kampanye media sosial & aset gerak tipografi untuk produk AI.',
+                category: 'Social Media',
+                year: '2026',
+                client: 'Kinetik Labs Singapore',
+                role: 'Visual Designer & Motion Lead',
+                spanClass: 'md:col-span-7',
+                aspectClass: 'aspect-[16/11]',
+                image: 'https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=1200&q=85',
+                secondaryImage: 'https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1200&q=85',
+                challenge: 'Kinetik Labs memerlukan identitas kampanye peluncuran di Instagram dan LinkedIn yang menonjol di tengah feed teknologi yang seragam dan penuh klise.',
+                solution: 'Merancang 40+ komponen template editorial dengan tipografi tebal, diagram alur minimalis, dan mikro-animasi kinetik yang meningkatkan engagement organik sebesar 64%.'
+            },
+            {
+                id: 'forma-sound-records',
+                title: 'Forma Sound Vinyl Series',
+                subtitle: 'Ilustrasi sampul piringan hitam & sistem label untuk kolektif musik elektronik.',
+                category: 'Illustration',
+                year: '2024',
+                client: 'Forma Records Berlin/JKT',
+                role: 'Cover Artist & Graphic Designer',
+                spanClass: 'md:col-span-6',
+                aspectClass: 'aspect-[16/10]',
+                image: 'https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&w=1100&q=85',
+                secondaryImage: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1100&q=85',
+                challenge: 'Menciptakan bahasa visual yang menyatukan 6 rilis vinyl berbeda dalam satu seri kolektor yang kohesif.',
+                solution: 'Mengembangkan ilustrasi gelombang akustik generatif yang dikombinasikan dengan die-cut sleeve khusus untuk menampilkan label tengah piringan.'
+            },
+            {
+                id: 'studio-lokal-campaign',
+                title: 'Studio Lokal Cultural Campaign',
+                subtitle: 'Kampanye digital & konten editorial terpadu untuk ruang kreatif publik.',
+                category: 'Social Media',
+                year: '2025',
+                client: 'Studio Lokal Bandung',
+                role: 'Art Director',
+                spanClass: 'md:col-span-6',
+                aspectClass: 'aspect-[16/10]',
+                image: 'https://images.unsplash.com/photo-1600132806370-bf17e65e942f?auto=format&fit=crop&w=1100&q=85',
+                secondaryImage: 'https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=1100&q=85',
+                challenge: 'Mengomunikasikan jadwal program pameran, lokakarya, dan diskusi mingguan dengan sistem visual yang cepat diproduksi namun tetap ikonik.',
+                solution: 'Membangun sistem poster digital berbasis grid Swiss yang memungkinkan tim internal memperbarui konten dalam hitungan menit.'
+            }
+        ];
+
+        /**
+         * 2. Render Portfolio Bento Grid & Category Filter Logic
+         */
+        const portfolioGrid = document.getElementById('portfolioGrid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        function renderProjects(filter = 'all') {
+            const filtered = filter === 'all' 
+                ? projectsData 
+                : projectsData.filter(item => item.category === filter);
+
+            portfolioGrid.innerHTML = '';
+
+            filtered.forEach((project, idx) => {
+                // Adjust span when filtered so cards align neatly
+                const colSpan = filter === 'all' ? project.spanClass : 'md:col-span-6';
+                const aspect = filter === 'all' ? project.aspectClass : 'aspect-[16/11]';
+
+                const card = document.createElement('article');
+                card.className = `project-card group relative bg-white border border-swiss-border rounded-card overflow-hidden cursor-pointer shadow-sm hover:shadow-card-hover hover:border-swiss-blue/50 transition-all duration-500 ${colSpan}`;
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(16px)';
+
+                card.innerHTML = `
+                    <div class="relative w-full ${aspect} overflow-hidden bg-swiss-bg">
+                        <img 
+                            src="${project.image}" 
+                            alt="${project.title}" 
+                            loading="lazy"
+                            class="w-full h-full object-cover"
+                            onerror="this.src='https://placehold.co/1000x700/111111/F8F8F8?text=${encodeURIComponent(project.title)}'"
+                        >
+                        <!-- Smooth Hover Overlay with Title, Category & Year -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-swiss-ink/90 via-swiss-ink/35 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex flex-col justify-between p-6 sm:p-8">
+                            <div class="flex justify-between items-center translate-y-2 group-hover:translate-y-0 transition-transform duration-400">
+                                <span class="px-3 py-1 rounded-full bg-swiss-blue text-white text-xs font-bold tracking-wide">
+                                    ${project.category}
+                                </span>
+                                <span class="w-10 h-10 rounded-full bg-white text-swiss-ink flex items-center justify-center shadow-md">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9"/>
+                                    </svg>
+                                </span>
+                            </div>
+                            <div class="translate-y-3 group-hover:translate-y-0 transition-transform duration-400">
+                                <p class="text-xs font-mono text-white/75 mb-1">${project.year} — ${project.client}</p>
+                                <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white tracking-tight">
+                                    ${project.title}
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Clean Editorial Footer Strip beneath image -->
+                    <div class="px-6 py-4 flex items-center justify-between gap-4 bg-white border-t border-swiss-border/70">
+                        <div>
+                            <h3 class="font-display font-bold text-base sm:text-lg text-swiss-ink group-hover:text-swiss-blue transition-colors">
+                                ${project.title}
+                            </h3>
+                            <p class="text-xs text-swiss-muted mt-0.5 line-clamp-1">${project.subtitle}</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="hidden sm:inline-block text-xs font-medium px-2.5 py-1 rounded-md bg-swiss-bg text-swiss-muted border border-swiss-border">
+                                ${project.category}
+                            </span>
+                            <span class="text-xs font-mono font-semibold text-swiss-ink">
+                                ${project.year}
+                            </span>
+                        </div>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => openCaseStudyModal(project));
+                portfolioGrid.appendChild(card);
+
+                // Smooth staggered fade-in
+                requestAnimationFrame(() => {
+                    setTimeout(() => {
+                        card.style.transition = 'opacity 0.5s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease';
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, idx * 70);
+                });
+            });
+        }
+
+        // Filter button click handlers
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-swiss-ink', 'text-white');
+                    b.classList.add('text-swiss-muted');
+                });
+                btn.classList.add('active', 'bg-swiss-ink', 'text-white');
+                btn.classList.remove('text-swiss-muted');
+
+                const selectedCategory = btn.getAttribute('data-filter');
+                renderProjects(selectedCategory);
+            });
+        });
+
+        // Initial Render
+        renderProjects('all');
+
+        /**
+         * 3. Case Study Modal Logic
+         */
+        const modal = document.getElementById('caseStudyModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+
+        function openCaseStudyModal(project) {
+            document.getElementById('modalCategoryBadge').textContent = project.category;
+            document.getElementById('modalYearBadge').textContent = project.year;
+            document.getElementById('modalTitle').textContent = project.title;
+            document.getElementById('modalSubtitle').textContent = project.subtitle;
+            document.getElementById('modalMainImg').src = project.image;
+            document.getElementById('modalSecondaryImg').src = project.secondaryImage;
+            document.getElementById('modalClient').textContent = project.client;
+            document.getElementById('modalYear').textContent = project.year;
+            document.getElementById('modalRole').textContent = project.role;
+            document.getElementById('modalChallenge').textContent = project.challenge;
+            document.getElementById('modalSolution').textContent = project.solution;
+
+            modal.classList.remove('hidden-modal');
+            modal.classList.add('visible-modal');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCaseStudyModal() {
+            modal.classList.remove('visible-modal');
+            modal.classList.add('hidden-modal');
+            document.body.style.overflow = '';
+        }
+
+        closeModalBtn.addEventListener('click', closeCaseStudyModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeCaseStudyModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('visible-modal')) {
+                closeCaseStudyModal();
+            }
+        });
+
+        /**
+         * 4. Services Interactive Accordion Logic
+         */
+        const accordionItems = document.querySelectorAll('.accordion-item');
+        accordionItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const isOpen = item.classList.contains('open');
+                // Close others for crisp focus
+                accordionItems.forEach(other => other.classList.remove('open'));
+                if (!isOpen) {
+                    item.classList.add('open');
+                }
+            });
+        });
+
+        /**
+         * 5. One-Click Copy-to-Clipboard Email with Visual Toast Feedback
+         */
+        const copyEmailBtn = document.getElementById('copyEmailBtn');
+        const copyBtnLabel = document.getElementById('copyBtnLabel');
+        const copyToast = document.getElementById('copyToast');
+        const emailAddress = 'ricodesign98@gmail.com';
+        let copyTimeout;
+
+        copyEmailBtn.addEventListener('click', () => {
+            // Reliable fallback using execCommand for iframe compatibility + Clipboard API
+            const textArea = document.createElement('textarea');
+            textArea.value = emailAddress;
+            textArea.style.position = 'fixed';
+            textArea.style.opacity = '0';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+
+            try {
+                document.execCommand('copy');
+            } catch (err) {
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(emailAddress);
+                }
+            }
+            document.body.removeChild(textArea);
+
+            // Visual Button & Toast Feedback
+            copyBtnLabel.textContent = 'Copied!';
+            copyEmailBtn.classList.remove('bg-swiss-blue', 'text-white');
+            copyEmailBtn.classList.add('bg-emerald-500', 'text-white');
+            copyToast.classList.remove('hidden');
+            copyToast.classList.add('flex');
+
+            clearTimeout(copyTimeout);
+            copyTimeout = setTimeout(() => {
+                copyBtnLabel.textContent = 'Copy';
+                copyEmailBtn.classList.remove('bg-emerald-500');
+                copyEmailBtn.classList.add('bg-swiss-blue');
+                copyToast.classList.add('hidden');
+                copyToast.classList.remove('flex');
+            }, 3200);
+        });
+
+        /**
+         * 6. Mobile Menu Drawer Toggle
+         */
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const menuIconOpen = document.getElementById('menuIconOpen');
+        const menuIconClose = document.getElementById('menuIconClose');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMobileMenu() {
+            const isHidden = mobileDrawer.classList.contains('hidden');
+            if (isHidden) {
+                mobileDrawer.classList.remove('hidden');
+                menuIconOpen.classList.add('hidden');
+                menuIconClose.classList.remove('hidden');
+            } else {
+                mobileDrawer.classList.add('hidden');
+                menuIconOpen.classList.remove('hidden');
+                menuIconClose.classList.add('hidden');
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileDrawer.classList.contains('hidden')) {
+                    toggleMobileMenu();
+                }
+            });
+        });
+
+        /**
+         * 7. IntersectionObserver for Smooth Scroll Reveal Animations
+         */
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
